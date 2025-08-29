@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from 'react';
-import { Send, BookOpen, Brain, Target, Lightbulb } from 'lucide-react';
+import { Send, BookOpen, Brain, Target, Lightbulb, Zap, Heart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card } from '@/components/ui/card';
@@ -23,7 +23,7 @@ export const UnoBot = () => {
   const [messages, setMessages] = useState<Message[]>([
     {
       id: '1',
-      content: 'Olá! Eu sou o Unobot, seu assistente educacional da Escola Unas Sales! 🎓\n\nEstou aqui para te ajudar a aprender de forma clara e motivadora. Posso:\n\n📚 Resumir conteúdos escolares\n🧠 Explicar conceitos complexos\n📝 Criar exercícios e quizzes\n💡 Dar exemplos práticos\n\nComo posso te ajudar hoje?',
+      content: 'E aí! 👋 Sou o Unobot da Escola Unas Sales!\n\nVim aqui pra te ajudar a estudar de um jeito mais tranquilo e eficiente. Posso fazer resumos, explicar conceitos, criar quizzes... o que você precisar!\n\nO que você tá estudando hoje? Ou tem alguma matéria que tá te dando dor de cabeça? 😅',
       sender: 'bot',
       timestamp: new Date(),
     }
@@ -56,7 +56,9 @@ export const UnoBot = () => {
     setInputValue('');
     setIsTyping(true);
 
-    // Simular delay de digitação
+    // Simular delay de digitação mais natural
+    const typingDelay = Math.random() * 1000 + 800; // 800ms a 1800ms
+    
     setTimeout(() => {
       const botResponse = generateBotResponse(inputValue, responseType);
       const botMessage: Message = {
@@ -69,7 +71,7 @@ export const UnoBot = () => {
 
       setMessages(prev => [...prev, botMessage]);
       setIsTyping(false);
-    }, 1500);
+    }, typingDelay);
   };
 
   const handleKeyPress = (e: React.KeyboardEvent) => {
@@ -81,9 +83,11 @@ export const UnoBot = () => {
 
   const quickActions = [
     { icon: BookOpen, label: 'Resumir Matéria', action: 'Preciso de um resumo sobre' },
-    { icon: Brain, label: 'Explicar Conceito', action: 'Pode me explicar o que é' },
-    { icon: Target, label: 'Criar Quiz', action: 'Crie um quiz sobre' },
-    { icon: Lightbulb, label: 'Exemplo Prático', action: 'Me dê um exemplo prático de' },
+    { icon: Brain, label: 'Explicar Conceito', action: 'Não entendi' },
+    { icon: Target, label: 'Criar Quiz', action: 'Faz um quiz sobre' },
+    { icon: Lightbulb, label: 'Exemplo Prático', action: 'Me dá um exemplo de' },
+    { icon: Zap, label: 'Dica de Estudo', action: 'Como estudar melhor' },
+    { icon: Heart, label: 'Motivação', action: 'Tô desanimado com os estudos' },
   ];
 
   const handleQuickAction = (action: string) => {
@@ -109,7 +113,7 @@ export const UnoBot = () => {
                   <div className="w-2 h-2 bg-blue-400 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
                   <div className="w-2 h-2 bg-blue-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
                 </div>
-                <span className="text-sm">Unobot está digitando...</span>
+                <span className="text-sm">Unobot está pensando...</span>
               </div>
             )}
             
@@ -120,17 +124,17 @@ export const UnoBot = () => {
         {/* Ações rápidas */}
         <div className="mb-4">
           <p className="text-sm text-gray-600 mb-2 font-medium">Ações Rápidas:</p>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2">
             {quickActions.map((item, index) => (
               <Button
                 key={index}
                 variant="outline"
                 size="sm"
                 onClick={() => handleQuickAction(item.action)}
-                className="flex items-center space-x-2 h-auto p-3 border-blue-200 hover:bg-blue-50 hover:border-blue-300"
+                className="flex items-center space-x-2 h-auto p-3 border-blue-200 hover:bg-blue-50 hover:border-blue-300 transition-all"
               >
                 <item.icon className="w-4 h-4 text-blue-600" />
-                <span className="text-xs">{item.label}</span>
+                <span className="text-xs hidden sm:inline">{item.label}</span>
               </Button>
             ))}
           </div>
@@ -148,14 +152,14 @@ export const UnoBot = () => {
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
             onKeyPress={handleKeyPress}
-            placeholder="Digite sua pergunta ou dúvida..."
+            placeholder="Digite sua pergunta, dúvida ou o que você quer estudar..."
             className="flex-1 border-blue-200 focus:border-blue-400 focus:ring-blue-400"
             disabled={isTyping}
           />
           <Button 
             onClick={handleSendMessage}
             disabled={!inputValue.trim() || isTyping}
-            className="bg-blue-600 hover:bg-blue-700 text-white"
+            className="bg-blue-600 hover:bg-blue-700 text-white transition-colors"
           >
             <Send className="w-4 h-4" />
           </Button>
